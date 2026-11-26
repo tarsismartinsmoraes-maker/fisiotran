@@ -100,15 +100,24 @@ h1 em { font-style: normal; color: var(--link); }
 .bola { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--azul); color: var(--link); background: #eef4fd; transition: .2s; }
 .perfis a:hover .bola { background: var(--azul); color: #fff; transform: translateY(-4px); }
 
-/* grade de serviços */
-.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-.servico { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 28px 20px 20px; background: var(--cartao); border-radius: 8px; box-shadow: var(--sombra); border-bottom: 4px solid transparent; transition: .2s; }
-.servico:hover { border-bottom-color: var(--azul); transform: translateY(-4px); box-shadow: 0 10px 24px rgba(12, 50, 111, .16); }
+/* serviços em carrossel */
+.filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.filtros button { min-height: 40px; padding: 6px 18px; border-radius: 100px; border: 1.5px solid var(--link); background: var(--cartao); color: var(--link); font: inherit; font-weight: 700; font-size: .85rem; white-space: nowrap; cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.grade { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; list-style: none; margin: 0; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 6px 4px 14px; scroll-padding-inline: 4px; }
+.grade::-webkit-scrollbar { display: none; }
+.servico { position: relative; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 18px 18px; background: var(--cartao); border-radius: 12px; box-shadow: var(--sombra); border-top: 4px solid var(--azul); }
+.servico:hover { box-shadow: 0 6px 16px rgba(12, 50, 111, .22); }
 .servico .ic { color: var(--link); }
+.servico .ic-g { width: 34px; height: 34px; }
 .servico .btn .ic { color: inherit; width: 18px; height: 18px; }
-.servico h3 { font-size: .98rem; text-transform: uppercase; color: var(--link); }
-.servico p { font-size: .9rem; color: var(--suave); flex: 1; }
-.servico .btn { font-size: .88rem; min-height: 40px; }
+.servico h3 { font-size: .92rem; text-transform: uppercase; color: var(--link); }
+.servico p { font-size: .88rem; color: var(--suave); flex: 1; line-height: 1.5; }
+.servico .btn { font-size: .88rem; min-height: 40px; align-self: stretch; justify-content: center; }
+.setas { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.setas button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--azul); color: #fff; font-size: 1.7rem; line-height: 1; padding: 0 0 4px; cursor: pointer; }
+.setas button:disabled { opacity: .35; cursor: default; }
+.setas span { min-width: 7em; text-align: center; font-size: .85rem; font-weight: 700; color: var(--suave); }
 .vazio { text-align: center; display: grid; justify-items: center; gap: 16px; }
 .nota { text-align: center; font-size: .8rem; color: var(--suave); margin-top: 24px; }
 
@@ -195,3 +204,15 @@ html.contraste .marca img { background: #fff; padding: 4px 8px; border-radius: 8
 .local p { margin-top: 12px; color: var(--suave); }
 
 @media (max-width: 520px) { .marca img { height: 44px; } }
+
+@media (max-width: 960px) {
+  .grade { grid-auto-columns: calc((100% - 32px) / 3); }
+}
+@media (max-width: 760px) {
+  .grade { grid-auto-columns: calc((100% - 16px) / 2); }
+}
+@media (max-width: 520px) {
+  .grade { grid-auto-columns: 80%; gap: 12px; }
+  .filtros { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+}
+html.contraste .setas button, html.contraste .filtros button[aria-pressed="true"] { background: #ffeb3b; border-color: #ffeb3b; color: #000; }
